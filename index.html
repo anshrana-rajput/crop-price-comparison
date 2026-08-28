@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Price Comparison</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 2rem;
+        line-height: 1.4;
+      }
+      form {
+        display: grid;
+        gap: 0.75rem;
+        max-width: 720px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        padding: 0.5rem;
+      }
+      table {
+        margin-top: 1rem;
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 0.5rem;
+        text-align: left;
+      }
+      .muted {
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Today's Crop Price Comparison</h1>
+    <p class="muted">
+      Select a crop and nearby mandis to compare today's prices from the public AGMARKNET dataset.
+    </p>
+
+    <form id="comparison-form">
+      <label>
+        Crop
+        <select id="crop" required>
+          <option value="">Select crop</option>
+          <option>Wheat</option>
+          <option>Rice</option>
+          <option>Maize</option>
+          <option>Bajra(Pearl Millet/Cumbu)</option>
+          <option>Cotton</option>
+          <option>Soyabean</option>
+          <option>Potato</option>
+          <option>Onion</option>
+          <option>Tomato</option>
+        </select>
+      </label>
+
+      <label>
+        Nearby mandis (comma-separated)
+        <input id="mandis" placeholder="e.g. Azadpur, Lasalgaon, Kota" required />
+      </label>
+
+      <label>
+        State (optional; narrows API results)
+        <input id="state" placeholder="e.g. Rajasthan" />
+      </label>
+
+      <label>
+        data.gov.in API key (optional)
+        <input id="api-key" placeholder="Enter API key if your requests require one" />
+      </label>
+
+      <button type="submit">Compare today's prices</button>
+    </form>
+
+    <p id="status" class="muted"></p>
+    <div id="summary"></div>
+    <div id="results"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
