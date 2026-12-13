@@ -309,3 +309,41 @@ const translations = {
 };
 
 export default translations;
+
+const uiFallbacks = {
+  locale: "en",
+  languages: { english: "English", hindi: "हिन्दी", punjabi: "ਪੰਜਾਬੀ", gujarati: "ગુજરાતી" },
+  languageLabel: "Language",
+  crops: { Wheat: "Wheat", Rice: "Rice", Maize: "Maize", Cotton: "Cotton", Soybean: "Soybean" },
+  cities: { Jalandhar: "Jalandhar", Ludhiana: "Ludhiana", Amritsar: "Amritsar", Khanna: "Khanna", Patiala: "Patiala", Ambala: "Ambala", Karnal: "Karnal", Delhi: "Delhi" },
+  distanceUnit: "km",
+  helpline: "Helpline",
+  loginTag: "SMART MARKET ASSISTANT",
+  loginHeadline: "Make a smarter choice for your harvest",
+  loginDescription: "Compare nearby crop prices and estimated earnings.",
+  loginFeatures: ["Compare nearby market prices", "Estimate transport costs", "Find your best selling option"],
+  copyright: "Helping farmers make informed choices",
+  welcomeBack: "Welcome",
+  signIn: "Sign in",
+  signInDescription: "Enter your name and demo password to continue.",
+  username: "Name",
+  usernamePlaceholder: "Enter your name",
+  password: "Password",
+  passwordPlaceholder: "Enter demo password",
+  chooseLanguage: "Choose language",
+  demoPassword: "Demo password: 1234",
+  enterUsername: "Please enter your name.",
+  demoPasswordError: "The demo password is 1234.",
+};
+
+const localeByLanguage = { english: "en", hindi: "hi-IN", punjabi: "pa-IN", gujarati: "gu-IN" };
+for (const [language, value] of Object.entries(translations)) {
+  translations[language] = {
+    ...uiFallbacks,
+    ...value,
+    locale: value.locale || localeByLanguage[language] || "en",
+    languages: { ...uiFallbacks.languages, ...value.languages },
+    crops: { ...uiFallbacks.crops, ...value.crops },
+    cities: { ...uiFallbacks.cities, ...value.cities },
+  };
+}
