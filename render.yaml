@@ -6,7 +6,7 @@ services:
     region: singapore
     rootDir: backend
     buildCommand: pip install -r requirements.txt
-    startCommand: python scripts/seed.py && python seed_mandis.py && python seed_prices.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: python -m scripts.seed && python seed_mandis.py && python seed_prices.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
 
   - type: web
