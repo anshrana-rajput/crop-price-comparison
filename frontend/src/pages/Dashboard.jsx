@@ -13,6 +13,7 @@ const locations = {
 };
 
 const languageKeys = ["english", "hindi", "punjabi", "gujarati"];
+const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 export default function Dashboard({ username: propUsername }) {
   const username = propUsername || localStorage.getItem("username") || "User";
@@ -54,7 +55,7 @@ export default function Dashboard({ username: propUsername }) {
         quantity: String(quantity),
       });
       const response = await fetch(
-        "http://127.0.0.1:8000/prices/nearby/" + encodeURIComponent(crop) + "?" + params
+        apiBaseUrl + "/prices/nearby/" + encodeURIComponent(crop) + "?" + params
       );
       if (!response.ok) throw new Error(t.unableMarkets);
       const data = await response.json();
